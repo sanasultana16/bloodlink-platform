@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #1a1a2e;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+  }
+
+  .dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  img, svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-xl border border-white/30 dark:border-slate-700/50;
+  }
+
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg border border-white/40 dark:border-slate-700/60 rounded-2xl shadow-soft;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-rose-500 to-pink-500 text-white px-6 py-2.5 rounded-xl font-semibold 
+           shadow-lg hover:shadow-glow hover:from-rose-600 hover:to-pink-600 
+           transition-all duration-300 active:scale-95 whitespace-nowrap;
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800
+           px-6 py-2.5 rounded-xl font-semibold 
+           hover:bg-rose-50 dark:hover:bg-slate-700 transition-all duration-300 active:scale-95 whitespace-nowrap;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 dark:text-slate-300 px-4 py-2 rounded-xl font-medium
+           hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-200 whitespace-nowrap;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 
+           bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200
+           focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-transparent
+           placeholder-slate-400 dark:placeholder-slate-500 transition-all duration-200;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 
+           font-medium transition-all duration-200 hover:bg-rose-50 dark:hover:bg-slate-700 
+           hover:text-rose-600 dark:hover:text-rose-400;
+  }
+
+  .sidebar-link.active {
+    @apply bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-200 dark:shadow-rose-900/30;
+  }
+
+  .stat-card {
+    @apply glass-card p-5 hover:shadow-card transition-all duration-300 hover:-translate-y-0.5 min-w-0;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-slate-800 dark:text-slate-100;
+  }
+
+  .section-subtitle {
+    @apply text-slate-500 dark:text-slate-400 mt-1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #fda4af; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #f43f5e; }
+
+/* ===== KEYFRAME ANIMATIONS ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+}
+
+/* ===== RESPONSIVE FIXES ===== */
+
+/* Tables – horizontal scroll inside wrapper only, not full page */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent word-break issues in cards */
+.glass-card, .stat-card {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* iOS: prevent zoom on input focus */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Touch targets – min 44px tall on mobile */
+@media (max-width: 768px) {
+  .btn-primary, .btn-secondary, .btn-ghost {
+    min-height: 44px;
+  }
+  .sidebar-link {
+    min-height: 44px;
+  }
+}
+
+/* Hero title – shrink gracefully on very small screens */
+@media (max-width: 400px) {
+  .hero-section h1 {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Dashboard layout – no overflow when sidebar is closed */
+@media (max-width: 1023px) {
+  main {
+    min-width: 0;
+    overflow-x: hidden;
+  }
+}
